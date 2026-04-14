@@ -1,0 +1,76 @@
+# opportunity-finder profile
+# Copy this file to config/profile.yml and fill in your details.
+# Single source of truth for problem-to-founder fit across all modes.
+
+founder:
+  name: "Jane Smith"
+  email: "jane@example.com"
+  location: "Berlin, DE"
+  timezone: "CET"
+  links:
+    site: "https://janesmith.dev"
+    github: "github.com/janesmith"
+    x: "https://x.com/janesmith"
+
+interests:
+  # Domains/topics where you actively want to solve problems.
+  # Used to weight triage scoring and drive prompts.
+  domains:
+    - "developer tools"
+    - "creator economy"
+    - "B2B finance ops"
+    - "AI evals & observability"
+  # Sub-topics or specific keywords you want surfaced.
+  themes:
+    - "tax pain for solopreneurs"
+    - "post-LLM data quality"
+    - "small-team async ops"
+
+skills:
+  # Hard skills — what you can ship.
+  technical:
+    - "TypeScript / Node"
+    - "Python / FastAPI"
+    - "Postgres + pgvector"
+    - "LLM agent orchestration"
+    - "Stripe / billing"
+  # Soft / leverage skills.
+  meta:
+    - "fast prototyping (idea to MVP in 2 weeks)"
+    - "technical writing / launch posts"
+    - "B2B sales conversations"
+
+unfair_advantages:
+  # "Why you, why now" — referenced (and required) during validation.
+  - "Ran a payments startup for 5 years; deep gut for billing edge cases"
+  - "Embedded in 3 AI-eval Discords, ~50 active practitioners I can DM"
+  - "Built and sold a Chrome extension with 20k WAU"
+
+want_to_work_on:
+  # Positive shape of the ideal opportunity.
+  - "B2B SaaS, $50-500/mo seat pricing"
+  - "Self-serve, low-touch onboarding"
+  - "API or browser-extension surface"
+  - "Customers I can find in public communities"
+
+deal_breakers:
+  # Hard filters. Triage drops candidates that match any of these.
+  - "consumer mobile apps"
+  - "ad-supported business models"
+  - "anything requiring regulatory licenses (medical, legal)"
+  - "hardware"
+  - "DAO / token-based"
+
+constraints:
+  time_horizon: "12 months runway, want PMF signal in 6 months"
+  capital: "bootstrap; <$5k upfront"
+  team_size: "solo founder, willing to hire one contractor"
+
+scoring_weights:
+  # Used by modes/validate.md when computing the worth-solving score.
+  # Must sum to 1.0.
+  pain_intensity: 0.30
+  market_size: 0.20
+  willingness_to_pay: 0.20
+  unfair_advantage_fit: 0.20
+  time_to_mvp: 0.10

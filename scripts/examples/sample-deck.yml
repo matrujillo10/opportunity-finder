@@ -1,0 +1,39 @@
+meta:
+  title: "Sample Deck"
+  total_slides: 3
+  footer_label: "SAMPLE  ·  BUILD REFERENCE  ·  EXAMPLE"
+
+slides:
+  - type: cover
+    background: dark
+    wordmark: "SAMPLE"
+    tagline: "Replace this with your product's one-line tagline."
+    meta_top: "SAMPLE  ·  BUILD REFERENCE  ·  DISPATCH № 001"
+    meta_bottom_left:
+      - "YOUR NAME"
+      - "Founder · Location"
+    meta_bottom_center:
+      - "MONTH YEAR"
+      - "Confidential · sample build"
+    meta_bottom_right:
+      - "AUDIENCE LINE"
+      - "sub-audience note"
+
+  - type: content
+    chapter:
+      numeral: "I."
+      label: "THE THESIS"
+    headline: "One clear idea per headline."
+    body: >
+      This is where your thesis paragraph goes. Keep it to three or four
+      sentences — just enough to anchor the reader on the bet. The
+      build_deck.py script will render this with the standard content
+      layout (chapter label, bold headline, justified body).
+
+  - type: contact
+    background: dark
+    headline: "Next step."
+    contact_name: "YOUR NAME"
+    contact_email: "you@example.com"
+    contact_location: "City, Country"
+    cta: "Short call-to-action."

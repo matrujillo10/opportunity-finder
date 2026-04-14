@@ -1,0 +1,40 @@
+# Pre-filter regexes. Cheap pass before LLM triage.
+# Each entry is a JS RegExp body (no /.../ delimiters), matched case-insensitive.
+# An item is admitted iff >= 1 `signals` match AND 0 `noise` matches.
+#
+# Copy this file to keywords.yml at the project root, then edit freely.
+
+signals:
+  # Pain language
+  - "\\bhate(s|d)?\\b"
+  - "\\bfrustrat(ed|ing|ion)\\b"
+  - "\\bpainful\\b"
+  - "\\bnightmare\\b"
+  - "\\b(can'?t|cannot) (find|stand|believe)\\b"
+  # Wishful language
+  - "\\bwish (there was|i had|someone)\\b"
+  - "\\bwhy (is there no|isn'?t there)\\b"
+  - "\\bwhy does (no|nobody)\\b"
+  - "\\bsomeone should build\\b"
+  - "\\bwhy hasn'?t (anyone|someone)\\b"
+  # Workaround language (DIY = real pain + budget)
+  - "\\bduct[- ]?taped?\\b"
+  - "\\bhack(y|ed) (together|workaround)\\b"
+  - "\\bspreadsheet\\b.*\\bmanual\\b"
+  - "\\bcurrently using\\b.*\\bbut\\b"
+  # Money signals
+  - "\\b(would|i'?d) pay\\b"
+  - "\\bpaying \\$"
+  - "\\bworth \\$"
+
+noise:
+  # Hiring posts
+  - "\\bwe'?re hiring\\b"
+  - "\\b(hiring|recruiter)\\b"
+  - "\\bjob (post|opening)\\b"
+  # Self-promo / launches
+  - "\\b(launch(ing|ed)?|just shipped|check out my)\\b.*\\b(my|our) (saas|app|tool)\\b"
+  - "\\b(upvote|please share)\\b"
+  # Deal-breakers that shouldn't enter the feed at all
+  - "\\b(crypto|web3|nft|airdrop|defi|token)\\b"
+  - "\\bgiveaway\\b"

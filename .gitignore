@@ -1,0 +1,64 @@
+# ── Dependencies ─────────────────────────────────────────────
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ── OS / editors ─────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+.fleet/
+
+# ── Claude Code local settings ───────────────────────────────
+# Keep the project-local skill (SKILL.md) committed — it's the slash command.
+# Local user preferences and auto-generated session state are NOT committed.
+.claude/settings.local.json
+.claude/local/
+
+# ── User Layer (NEVER commit personal data) ──────────────────
+# The core data contract: these files contain the user's profile, their
+# chosen sources, keywords, and everything they've scraped or validated.
+# They are regenerated from config/*.example.yml on first run. See CLAUDE.md.
+config/profile.yml
+config/sources.yml
+config/keywords.yml
+modes/_profile.md
+
+# ── Scraped + generated data ─────────────────────────────────
+# The data/ directory holds the feed, dedup ledger, and WebFetch queues.
+# Scanners regenerate these files on demand — keep the directory tracked
+# via .gitkeep but ignore everything else inside it.
+data/*
+!data/.gitkeep
+
+# ── Validated opportunities ─────────────────────────────────
+# Every opportunity is a folder under opportunities/ containing personal
+# validation notes, research, and evidence. Keep the parent dir tracked,
+# ignore every subfolder.
+opportunities/*
+!opportunities/.gitkeep
+
+# ── Build artifacts from scripts/examples ──────────────────
+# sample-deck.yml is the source of truth; the PPTX/PDF outputs
+# are regenerated locally by build_deck.py and should not be
+# committed. Same rule for any future example specs.
+scripts/examples/*.pptx
+scripts/examples/*.pdf
+scripts/examples/*.png
+
+# ── PyMuPDF / python-pptx temp renders ─────────────────────
+# build_deck.py --preview writes to /tmp/deck-preview/ (outside
+# the repo) but a stray relative path could land renders here.
+/tmp/deck-preview/
+deck-preview/
+
+# ── Miscellaneous local state ───────────────────────────────
+# Backup files, temporary drafts, profile.local.* experiments, etc.
+*.local.*
+*.bak
+*.tmp

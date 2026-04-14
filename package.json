@@ -1,0 +1,22 @@
+{
+  "name": "opportunity-finder",
+  "version": "0.1.0",
+  "description": "Find real-world problems worth solving as a startup, matched to your skills and interests.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "scan": "node scripts/scan-reddit.mjs && node scripts/scan-hn.mjs && node scripts/scan-web.mjs && node scripts/scan-jobs.mjs && node scripts/build-x-queue.mjs && node scripts/build-linkedin-queue.mjs",
+    "scan:reddit": "node scripts/scan-reddit.mjs",
+    "scan:hn": "node scripts/scan-hn.mjs",
+    "scan:web": "node scripts/scan-web.mjs",
+    "scan:web:newspapers": "node scripts/scan-web.mjs --section newspapers",
+    "scan:jobs": "node scripts/scan-jobs.mjs",
+    "scan:x": "node scripts/build-x-queue.mjs",
+    "scan:linkedin": "node scripts/build-linkedin-queue.mjs",
+    "dedup": "node scripts/dedup.mjs",
+    "doctor": "node scripts/doctor.mjs"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.0"
+  }
+}
